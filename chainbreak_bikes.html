@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChainBreak Cycles | Rare Bike Spare Parts & Home Repairs – Nairobi</title>
+<meta name="description" content="Kenya's source for rare ex-UK & ex-US bicycle spare parts. Shimano, SRAM, Campagnolo groupsets, vintage components & home repair services across Nairobi.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;
+  --orange:#E85D04;
+  --orange-dark:#b34800;
+  --orange-light:#fff3eb;
+  --cream:#FAF8F4;
+  --gray-100:#F4F2EE;
+  --gray-200:#E8E5DF;
+  --gray-400:#9C9991;
+  --gray-600:#5A5754;
+  --gray-800:#2C2B29;
+  --white:#ffffff;
+  --uk:#C8102E;
+  --us:#3C3B6E;
+  --radius:6px;
+  --radius-lg:12px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--cream);color:var(--gray-800);font-size:16px;line-height:1.6}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--black);color:#fff;font-size:13px;padding:8px 0;text-align:center;letter-spacing:.5px}
+.topbar span{margin:0 16px;color:var(--gray-400)}
+.topbar a{color:var(--orange);text-decoration:none}
+
+/* ── HEADER ── */
+header{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:100}
+.header-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:24px;height:72px}
+.logo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:26px;color:var(--black);text-decoration:none;letter-spacing:-0.5px;flex-shrink:0}
+.logo span{color:var(--orange)}
+.search-bar{flex:1;max-width:440px;display:flex;border:1.5px solid var(--gray-200);border-radius:var(--radius);overflow:hidden;transition:border-color .2s}
+.search-bar:focus-within{border-color:var(--orange)}
+.search-bar input{flex:1;border:none;outline:none;padding:10px 14px;font-size:14px;font-family:'Barlow',sans-serif;background:transparent}
+.search-bar button{background:var(--orange);border:none;color:#fff;padding:0 18px;cursor:pointer;font-size:14px;letter-spacing:.3px;font-family:'Barlow',sans-serif;font-weight:500}
+nav{display:flex;gap:4px;align-items:center;margin-left:auto}
+nav a{font-size:13px;font-weight:500;color:var(--gray-600);text-decoration:none;padding:6px 10px;border-radius:var(--radius);transition:all .2s;letter-spacing:.3px;white-space:nowrap}
+nav a:hover{color:var(--black);background:var(--gray-100)}
+.btn-cart{background:var(--black);color:#fff !important;padding:8px 16px !important;border-radius:var(--radius) !important}
+.btn-cart:hover{background:var(--gray-800) !important}
+
+/* ── HERO ── */
+.hero{background:var(--black);color:#fff;padding:80px 24px 72px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(255,255,255,.015) 40px,rgba(255,255,255,.015) 41px);pointer-events:none}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center}
+.hero-badges{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:50px;font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase}
+.badge-uk{background:var(--uk);color:#fff}
+.badge-us{background:var(--us);color:#fff}
+.badge-new{background:var(--orange);color:#fff}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(42px,5vw,68px);line-height:1;letter-spacing:-1px;margin-bottom:20px}
+.hero h1 em{color:var(--orange);font-style:normal}
+.hero p{font-size:17px;color:rgba(255,255,255,.65);line-height:1.7;max-width:500px;margin-bottom:32px;font-weight:300}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--orange);color:#fff;padding:13px 28px;border-radius:var(--radius);font-size:15px;font-weight:600;text-decoration:none;transition:background .2s;border:none;cursor:pointer;font-family:'Barlow',sans-serif;letter-spacing:.2px;display:inline-block}
+.btn-primary:hover{background:var(--orange-dark)}
+.btn-outline{background:transparent;color:#fff;padding:13px 28px;border-radius:var(--radius);font-size:15px;font-weight:500;text-decoration:none;border:1.5px solid rgba(255,255,255,.3);transition:all .2s;display:inline-block}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.1);border-radius:var(--radius-lg);overflow:hidden}
+.hero-stat{background:#161616;padding:28px 24px;text-align:center}
+.hero-stat-number{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:40px;color:var(--orange);display:block;line-height:1}
+.hero-stat-label{font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.5px;text-transform:uppercase;margin-top:4px;display:block}
+.hero-flags{margin-top:24px;display:flex;gap:10px;align-items:center;font-size:13px;color:rgba(255,255,255,.4)}
+.flag-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);padding:6px 14px;border-radius:50px;font-size:12px;color:rgba(255,255,255,.7);font-weight:500}
+
+/* ── TRUST BAR ── */
+.trust-bar{background:var(--orange);padding:0}
+.trust-bar-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);divide-x:1px solid rgba(255,255,255,.2)}
+.trust-item{padding:16px 20px;display:flex;align-items:center;gap:12px;color:#fff;border-right:1px solid rgba(255,255,255,.2)}
+.trust-item:last-child{border-right:none}
+.trust-icon{font-size:22px;flex-shrink:0}
+.trust-text strong{display:block;font-size:13px;font-weight:600;letter-spacing:.2px}
+.trust-text span{font-size:12px;opacity:.8}
+
+/* ── SECTION COMMON ── */
+section{padding:64px 24px}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-header{margin-bottom:40px}
+.section-eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:8px;display:block}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(28px,3vw,40px);line-height:1.1;color:var(--black)}
+.section-sub{font-size:15px;color:var(--gray-600);margin-top:8px;max-width:560px}
+
+/* ── CATEGORIES ── */
+.categories{background:var(--white)}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.cat-card{background:var(--cream);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:24px 16px;text-align:center;text-decoration:none;color:var(--black);transition:all .2s;cursor:pointer}
+.cat-card:hover{border-color:var(--orange);transform:translateY(-2px);background:var(--orange-light)}
+.cat-card:hover .cat-icon{background:var(--orange);color:#fff}
+.cat-icon{width:52px;height:52px;border-radius:50%;background:var(--gray-200);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:22px;transition:all .2s}
+.cat-name{font-weight:600;font-size:14px;margin-bottom:2px;font-family:'Barlow Condensed',sans-serif;font-size:16px;letter-spacing:.2px}
+.cat-count{font-size:12px;color:var(--gray-400)}
+
+/* ── PRODUCTS ── */
+.products{background:var(--cream)}
+.filter-row{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap;align-items:center}
+.filter-btn{padding:7px 16px;border-radius:50px;border:1.5px solid var(--gray-200);background:var(--white);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;font-family:'Barlow',sans-serif;color:var(--gray-600)}
+.filter-btn.active,.filter-btn:hover{border-color:var(--orange);color:var(--orange);background:var(--orange-light)}
+.filter-btn.active{font-weight:600}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.product-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);overflow:hidden;transition:all .2s;position:relative}
+.product-card:hover{border-color:var(--gray-400);box-shadow:0 4px 16px rgba(0,0,0,.08);transform:translateY(-2px)}
+.product-img{height:200px;background:var(--gray-100);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product-img-inner{font-size:60px;transition:transform .3s}
+.product-card:hover .product-img-inner{transform:scale(1.05)}
+.product-origin{position:absolute;top:10px;left:10px;display:flex;gap:4px}
+.origin-tag{font-size:10px;font-weight:700;letter-spacing:.8px;padding:3px 8px;border-radius:3px;text-transform:uppercase}
+.origin-uk{background:var(--uk);color:#fff}
+.origin-us{background:var(--us);color:#fff}
+.condition-tag{position:absolute;top:10px;right:10px;font-size:10px;font-weight:700;letter-spacing:.5px;padding:3px 8px;border-radius:3px;text-transform:uppercase;background:var(--black);color:#fff}
+.product-body{padding:16px}
+.product-brand{font-size:11px;font-weight:700;color:var(--orange);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.product-name{font-weight:600;font-size:15px;line-height:1.3;margin-bottom:8px;color:var(--gray-800)}
+.product-meta{font-size:12px;color:var(--gray-400);margin-bottom:12px}
+.product-price-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.product-price{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--black)}
+.product-price small{font-size:13px;font-weight:400;color:var(--gray-400);margin-right:2px}
+.btn-add{background:var(--black);color:#fff;border:none;border-radius:var(--radius);padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;letter-spacing:.3px;transition:background .2s;font-family:'Barlow',sans-serif;white-space:nowrap}
+.btn-add:hover{background:var(--orange)}
+.product-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.ptag{font-size:10px;padding:2px 7px;background:var(--gray-100);border-radius:3px;color:var(--gray-600);font-weight:500}
+
+/* ── SOURCING BANNER ── */
+.sourcing{background:var(--black);color:#fff;padding:64px 24px}
+.sourcing-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.sourcing h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(30px,3vw,48px);line-height:1.05;margin-bottom:16px}
+.sourcing h2 em{color:var(--orange);font-style:normal}
+.sourcing p{color:rgba(255,255,255,.6);font-size:15px;line-height:1.7;margin-bottom:24px}
+.sourcing-points{list-style:none;display:flex;flex-direction:column;gap:12px}
+.sourcing-points li{display:flex;align-items:flex-start;gap:12px;font-size:14px;color:rgba(255,255,255,.75)}
+.sp-dot{width:20px;height:20px;background:var(--orange);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;margin-top:2px}
+.country-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.country-card{padding:24px;border-radius:var(--radius-lg);border:1px solid rgba(255,255,255,.1)}
+.country-card.uk{background:rgba(200,16,46,.15);border-color:rgba(200,16,46,.3)}
+.country-card.us{background:rgba(60,59,110,.25);border-color:rgba(60,59,110,.5)}
+.country-flag{font-size:36px;margin-bottom:8px;display:block}
+.country-card h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;margin-bottom:6px}
+.country-card p{font-size:12px;color:rgba(255,255,255,.55);line-height:1.5}
+.country-brands{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px}
+.brand-tag{font-size:10px;padding:2px 8px;border-radius:3px;font-weight:600;letter-spacing:.5px}
+.uk .brand-tag{background:rgba(200,16,46,.3);color:#f9b3c0}
+.us .brand-tag{background:rgba(60,59,110,.4);color:#b3b5f0}
+
+/* ── REPAIRS SECTION ── */
+.repairs{background:var(--white)}
+.repairs-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.repair-cards{display:grid;gap:12px}
+.repair-card{background:var(--cream);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:20px;display:flex;gap:16px;transition:all .2s;cursor:pointer}
+.repair-card:hover{border-color:var(--orange);background:var(--orange-light)}
+.repair-icon-wrap{width:48px;height:48px;border-radius:var(--radius);background:var(--gray-200);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;transition:all .2s}
+.repair-card:hover .repair-icon-wrap{background:var(--orange);color:#fff}
+.repair-card h3{font-weight:600;font-size:15px;margin-bottom:4px;font-family:'Barlow Condensed',sans-serif;font-size:17px;letter-spacing:.1px}
+.repair-card p{font-size:13px;color:var(--gray-600);line-height:1.5}
+.repair-card .repair-price{font-size:12px;font-weight:700;color:var(--orange);margin-top:6px;letter-spacing:.3px}
+.repairs-cta-box{background:var(--black);color:#fff;border-radius:var(--radius-lg);padding:32px;position:sticky;top:100px}
+.repairs-cta-box h3{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:28px;margin-bottom:12px;line-height:1.1}
+.repairs-cta-box p{font-size:14px;color:rgba(255,255,255,.6);margin-bottom:20px;line-height:1.6}
+.repair-form input,.repair-form select,.repair-form textarea{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);padding:10px 14px;color:#fff;font-size:14px;font-family:'Barlow',sans-serif;margin-bottom:10px;outline:none;transition:border-color .2s}
+.repair-form input::placeholder,.repair-form textarea::placeholder{color:rgba(255,255,255,.35)}
+.repair-form input:focus,.repair-form select:focus,.repair-form textarea:focus{border-color:var(--orange)}
+.repair-form select{color:rgba(255,255,255,.7)}
+.repair-form select option{background:#1a1a1a;color:#fff}
+.repair-form textarea{height:80px;resize:none}
+
+/* ── WHY US ── */
+.why{background:var(--cream)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.why-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:28px 24px}
+.why-number{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:52px;color:var(--gray-200);line-height:1;margin-bottom:12px}
+.why-title{font-weight:600;font-size:17px;margin-bottom:8px;font-family:'Barlow Condensed',sans-serif;font-size:20px}
+.why-desc{font-size:14px;color:var(--gray-600);line-height:1.6}
+
+/* ── TESTIMONIALS ── */
+.testimonials{background:var(--white);padding:64px 24px}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi-card{background:var(--cream);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:24px}
+.testi-stars{color:var(--orange);font-size:14px;margin-bottom:12px;letter-spacing:2px}
+.testi-text{font-size:14px;color:var(--gray-600);line-height:1.7;margin-bottom:16px;font-style:italic}
+.testi-author{font-weight:600;font-size:13px;color:var(--gray-800)}
+.testi-role{font-size:12px;color:var(--gray-400);margin-top:2px}
+
+/* ── BRANDS ── */
+.brands{background:var(--black);padding:40px 24px}
+.brands-inner{max-width:1200px;margin:0 auto;text-align:center}
+.brands-label{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:20px}
+.brands-list{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;align-items:center}
+.brand-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;color:rgba(255,255,255,.2);letter-spacing:1px;transition:color .2s;cursor:default}
+.brand-name:hover{color:rgba(255,255,255,.5)}
+
+/* ── NEWSLETTER ── */
+.newsletter{background:var(--orange);padding:48px 24px;text-align:center}
+.newsletter h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:36px;color:#fff;margin-bottom:8px}
+.newsletter p{color:rgba(255,255,255,.8);font-size:15px;margin-bottom:24px}
+.newsletter-form{display:flex;gap:8px;max-width:420px;margin:0 auto;justify-content:center}
+.newsletter-form input{flex:1;padding:12px 16px;border:none;border-radius:var(--radius);font-size:14px;font-family:'Barlow',sans-serif;outline:none}
+.newsletter-form button{background:#fff;color:var(--orange);border:none;padding:12px 24px;border-radius:var(--radius);font-size:14px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;transition:all .2s;white-space:nowrap}
+.newsletter-form button:hover{background:var(--orange-dark);color:#fff}
+
+/* ── FOOTER ── */
+footer{background:var(--black);color:rgba(255,255,255,.7);padding:48px 24px 24px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand .logo{color:#fff;display:block;margin-bottom:12px}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,.45);line-height:1.7;max-width:260px}
+.footer-contact{margin-top:16px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:rgba(255,255,255,.55)}
+.footer-col h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;color:#fff;margin-bottom:14px;letter-spacing:.3px;text-transform:uppercase}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-col ul li a{color:rgba(255,255,255,.5);text-decoration:none;font-size:13px;transition:color .2s}
+.footer-col ul li a:hover{color:var(--orange)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,.3)}
+.footer-payments{display:flex;gap:8px}
+.pay-tag{background:rgba(255,255,255,.08);border-radius:4px;padding:3px 10px;font-size:11px;font-weight:600;letter-spacing:.5px;color:rgba(255,255,255,.5)}
+
+/* ── CART INDICATOR ── */
+.cart-badge{background:var(--orange);color:#fff;font-size:10px;font-weight:700;border-radius:50%;width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;margin-left:4px;vertical-align:top}
+
+/* ── NOTIFICATIONS ── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--black);color:#fff;padding:12px 20px;border-radius:var(--radius);font-size:14px;transform:translateY(80px);opacity:0;transition:all .3s;z-index:999;border-left:3px solid var(--orange)}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  .header-inner{flex-wrap:wrap;height:auto;padding:12px 16px;gap:12px}
+  nav{display:none}
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .hero-stats{grid-template-columns:repeat(4,1fr)}
+  .trust-bar-inner{grid-template-columns:1fr 1fr}
+  .sourcing-inner{grid-template-columns:1fr}
+  .repairs-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .country-cards{grid-template-columns:1fr}
+  .newsletter-form{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span>🇬🇧 Fresh Ex-UK Stock Landed!</span>
+  <span>|</span>
+  <span>📞 <a href="tel:+254712345678">+254 712 345 678</a></span>
+  <span>|</span>
+  <span>🛵 Same-day delivery within Nairobi — orders before 1PM</span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">Chain<span>Break</span><br><span style="font-size:11px;font-weight:500;color:var(--gray-400);letter-spacing:2px;line-height:1">CYCLES</span></a>
+    <div class="search-bar">
+      <input type="text" placeholder="Search parts, brands, bike models…" id="searchInput">
+      <button onclick="doSearch()">Search</button>
+    </div>
+    <nav>
+      <a href="#categories">Parts</a>
+      <a href="#repairs">Repairs</a>
+      <a href="#sourcing">Ex-UK / Ex-US</a>
+      <a href="#contact">Contact</a>
+      <a href="#" class="btn-cart">🛒 Cart <span class="cart-badge" id="cartCount">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badges">
+        <span class="badge badge-uk">🇬🇧 Ex-UK Imports</span>
+        <span class="badge badge-us">🇺🇸 Ex-US Imports</span>
+        <span class="badge badge-new">New Stock Weekly</span>
+      </div>
+      <h1>Rare Parts.<br>Real <em>Builds.</em><br>Nairobi.</h1>
+      <p>Kenya's only specialist in authentic ex-UK and ex-US bicycle spare parts. Shimano, SRAM, Campagnolo, Chris King — impossible to find locally, landed here first.</p>
+      <div class="hero-ctas">
+        <a href="#products" class="btn-primary">Browse Parts</a>
+        <a href="#repairs" class="btn-outline">Book a Repair</a>
+      </div>
+      <div class="hero-flags" style="margin-top:28px">
+        <span class="flag-pill">🇬🇧 UK-sourced stock</span>
+        <span class="flag-pill">🇺🇸 US-sourced stock</span>
+        <span class="flag-pill">🇰🇪 Delivered in Kenya</span>
+      </div>
+    </div>
+    <div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-number">850+</span>
+          <span class="hero-stat-label">Rare Parts</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number">60+</span>
+          <span class="hero-stat-label">Brands Stocked</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number">12yr</span>
+          <span class="hero-stat-label">Experience</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number">4.9★</span>
+          <span class="hero-stat-label">Customer Rating</span>
+        </div>
+      </div>
+      <div style="margin-top:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:20px">
+        <p style="font-size:12px;color:rgba(255,255,255,.4);letter-spacing:.5px;text-transform:uppercase;margin-bottom:12px">Trusted by riders at</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;color:rgba(255,255,255,.3);font-size:15px;letter-spacing:.5px">ICARE MTB</span>
+          <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;color:rgba(255,255,255,.3);font-size:15px;letter-spacing:.5px">NAIROBI VELODROME</span>
+          <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;color:rgba(255,255,255,.3);font-size:15px;letter-spacing:.5px">KCA CYCLING CLUB</span>
+          <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;color:rgba(255,255,255,.3);font-size:15px;letter-spacing:.5px">CRITICAL MASS NBI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item">
+      <span class="trust-icon">🚚</span>
+      <div class="trust-text"><strong>Same-Day Nairobi</strong><span>Orders before 1PM delivered</span></div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">✅</span>
+      <div class="trust-text"><strong>Authenticity Guaranteed</strong><span>Every part verified & documented</span></div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">🔧</span>
+      <div class="trust-text"><strong>Home Repair Service</strong><span>We come to you, anywhere in Nairobi</span></div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">📦</span>
+      <div class="trust-text"><strong>Countrywide Shipping</strong><span>G4S, DHL & Posta Kenya</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-eyebrow">Browse by Category</span>
+      <h2 class="section-title">Every Part You Need</h2>
+      <p class="section-sub">Drivetrain to cockpit, wheels to brakes — sourced from UK and US markets and landed in Nairobi.</p>
+    </div>
+    <div class="cat-grid">
+      <a href="#products" class="cat-card" onclick="setFilter('drivetrain')">
+        <div class="cat-icon">⚙️</div>
+        <div class="cat-name">Drivetrain</div>
+        <div class="cat-count">Chains, cassettes, derailleurs</div>
+      </a>
+      <a href="#products" class="cat-card" onclick="setFilter('brakes')">
+        <div class="cat-icon">🛑</div>
+        <div class="cat-name">Brakes</div>
+        <div class="cat-count">Hydraulic, mechanical, rotors</div>
+      </a>
+      <a href="#products" class="cat-card" onclick="setFilter('wheels')">
+        <div class="cat-icon">🔵</div>
+        <div class="cat-name">Wheels & Tyres</div>
+        <div class="cat-count">Hubs, rims, tubes, tyres</div>
+      </a>
+      <a href="#products" class="cat-card" onclick="setFilter('cockpit')">
+        <div class="cat-icon">🎯</div>
+        <div class="cat-name">Cockpit</div>
+        <div class="cat-count">Stems, bars, grips, headsets</div>
+      </a>
+      <a href="#products" class="cat-card" onclick="setFilter('suspension')">
+        <div class="cat-icon">🌀</div>
+        <div class="cat-name">Suspension</div>
+        <div class="cat-count">Forks, shock absorbers</div>
+      </a>
+      <a href="#products" class="cat-card" onclick="setFilter('saddle')">
+        <div class="cat-icon">🪑</div>
+        <div class="cat-name">Saddles & Posts</div>
+        <div class="cat-count">Seatposts, saddles, droppers</div>
+      </a>
+      <a href="#products" class="cat-card" onclick="setFilter('pedals')">
+        <div class="cat-icon">🦶</div>
+        <div class="cat-name">Pedals & Cleats</div>
+        <div class="cat-count">Clipless, platform, SPD</div>
+      </a>
+      <a href="#products" class="cat-card" onclick="setFilter('tools')">
+        <div class="cat-icon">🔩</div>
+        <div class="cat-name">Tools & Maintenance</div>
+        <div class="cat-count">Workshop tools, lubricants</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-inner">
+    <div class="section-header" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px">
+      <div>
+        <span class="section-eyebrow">In Stock Now</span>
+        <h2 class="section-title">Featured Parts</h2>
+      </div>
+      <a href="#" class="btn-primary" style="font-size:13px;padding:10px 20px">View All 850+ Parts →</a>
+    </div>
+    <div class="filter-row" id="filterRow">
+      <button class="filter-btn active" onclick="filterProducts('all',this)">All Stock</button>
+      <button class="filter-btn" onclick="filterProducts('uk',this)">🇬🇧 Ex-UK</button>
+      <button class="filter-btn" onclick="filterProducts('us',this)">🇺🇸 Ex-US</button>
+      <button class="filter-btn" onclick="filterProducts('shimano',this)">Shimano</button>
+      <button class="filter-btn" onclick="filterProducts('sram',this)">SRAM</button>
+      <button class="filter-btn" onclick="filterProducts('campagnolo',this)">Campagnolo</button>
+      <button class="filter-btn" onclick="filterProducts('chrisking',this)">Chris King</button>
+    </div>
+    <div class="products-grid" id="productsGrid">
+      <!-- Products injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- SOURCING -->
+<section class="sourcing" id="sourcing">
+  <div class="sourcing-inner">
+    <div>
+      <span class="section-eyebrow" style="color:var(--orange)">Why Ex-UK & Ex-US?</span>
+      <h2>Parts the <em>rest of Kenya</em> can't source.</h2>
+      <p>UK and US cycling markets produce a constant stream of high-quality used and new-old-stock parts from upgrades, shop clearances, and estate sales. We personally source and authenticate every item before it lands in Nairobi.</p>
+      <ul class="sourcing-points">
+        <li><span class="sp-dot">✓</span><span>Authentic Shimano Dura-Ace, XTR & XT groupsets — actual UK shop clearance stock, not grey market</span></li>
+        <li><span class="sp-dot">✓</span><span>SRAM Red, Force, Eagle drivetrain components from US bike fitters & shops</span></li>
+        <li><span class="sp-dot">✓</span><span>Rare vintage Campagnolo parts for restoration builds</span></li>
+        <li><span class="sp-dot">✓</span><span>Chris King, Hope, White Industries hubs and headsets — impossible to get locally</span></li>
+        <li><span class="sp-dot">✓</span><span>Every part graded: New, New Old Stock, Excellent Used, Good Used</span></li>
+      </ul>
+      <a href="#products" class="btn-primary" style="margin-top:24px;display:inline-block">Browse Imported Stock</a>
+    </div>
+    <div class="country-cards">
+      <div class="country-card uk">
+        <span class="country-flag">🇬🇧</span>
+        <h3>Ex-United Kingdom</h3>
+        <p>Sourced from independent bike shops, cycling clubs, and estate clearances across England, Scotland & Wales.</p>
+        <div class="country-brands">
+          <span class="brand-tag">Shimano</span>
+          <span class="brand-tag">Hope</span>
+          <span class="brand-tag">Campagnolo</span>
+          <span class="brand-tag">Brompton</span>
+          <span class="brand-tag">SRAM</span>
+          <span class="brand-tag">Zipp</span>
+        </div>
+      </div>
+      <div class="country-card us">
+        <span class="country-flag">🇺🇸</span>
+        <h3>Ex-United States</h3>
+        <p>Curated from bike fitters, LBS closeouts, and competitive cycling communities in California, Colorado & Oregon.</p>
+        <div class="country-brands">
+          <span class="brand-tag">SRAM</span>
+          <span class="brand-tag">Chris King</span>
+          <span class="brand-tag">RockShox</span>
+          <span class="brand-tag">Fox</span>
+          <span class="brand-tag">Industry Nine</span>
+          <span class="brand-tag">Enve</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REPAIRS -->
+<section class="repairs" id="repairs">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-eyebrow">Home Repair Service</span>
+      <h2 class="section-title">We Come to You</h2>
+      <p class="section-sub">Can't bring your bike in? Our certified mechanics travel to your home, office or estate anywhere within Nairobi.</p>
+    </div>
+    <div class="repairs-grid">
+      <div class="repair-cards">
+        <div class="repair-card">
+          <div class="repair-icon-wrap">🔧</div>
+          <div>
+            <h3>Full Service & Tune-Up</h3>
+            <p>Complete overhaul: brakes, gears, chain, bearings, wheel truing and safety check. Your bike leaves running like new.</p>
+            <div class="repair-price">From KSh 1,800</div>
+          </div>
+        </div>
+        <div class="repair-card">
+          <div class="repair-icon-wrap">⛓️</div>
+          <div>
+            <h3>Drivetrain Service</h3>
+            <p>Chain replacement, cassette & chainring swap, derailleur adjustment, cable and housing replacement.</p>
+            <div class="repair-price">From KSh 900</div>
+          </div>
+        </div>
+        <div class="repair-card">
+          <div class="repair-icon-wrap">🛞</div>
+          <div>
+            <h3>Flat Tyre & Wheel Repair</h3>
+            <p>Puncture fix, tube replacement, wheel truing and spoke tension. We carry a full range of tubes and tyres.</p>
+            <div class="repair-price">From KSh 350</div>
+          </div>
+        </div>
+        <div class="repair-card">
+          <div class="repair-icon-wrap">💧</div>
+          <div>
+            <h3>Hydraulic Brake Bleed</h3>
+            <p>Full bleed of Shimano, SRAM or Magura hydraulic brakes. Pad replacement and rotor alignment included.</p>
+            <div class="repair-price">From KSh 1,200</div>
+          </div>
+        </div>
+        <div class="repair-card">
+          <div class="repair-icon-wrap">🏠</div>
+          <div>
+            <h3>Parts Fitting (Supply & Fit)</h3>
+            <p>Buy a part from us and we'll fit it at your location. No need to visit a shop — we bring the tools and expertise.</p>
+            <div class="repair-price">From KSh 500 fitting fee</div>
+          </div>
+        </div>
+        <div class="repair-card">
+          <div class="repair-icon-wrap">🔍</div>
+          <div>
+            <h3>Diagnosis & Assessment</h3>
+            <p>Not sure what's wrong? Book a diagnostic visit. We'll inspect your bike and give you a full written quote before any work.</p>
+            <div class="repair-price">KSh 300 (credited on repair)</div>
+          </div>
+        </div>
+      </div>
+      <div class="repairs-cta-box">
+        <h3>Book a Home Repair</h3>
+        <p>Fill in your details and we'll confirm within 2 hours. Same-day slots available on weekdays before 11AM.</p>
+        <div class="repair-form">
+          <input type="text" placeholder="Your name">
+          <input type="text" placeholder="Phone number (WhatsApp preferred)">
+          <input type="text" placeholder="Your area / estate in Nairobi">
+          <select>
+            <option value="" style="color:rgba(255,255,255,.4)">Select repair type…</option>
+            <option>Full Service & Tune-Up — KSh 1,800+</option>
+            <option>Drivetrain Service — KSh 900+</option>
+            <option>Flat Tyre & Wheel Repair — KSh 350+</option>
+            <option>Hydraulic Brake Bleed — KSh 1,200+</option>
+            <option>Parts Fitting (Supply & Fit) — KSh 500+</option>
+            <option>Diagnosis & Assessment — KSh 300</option>
+            <option>Other / Multiple repairs</option>
+          </select>
+          <textarea placeholder="Describe the issue or any specific parts needed…"></textarea>
+          <button class="btn-primary" onclick="bookRepair()" style="width:100%;text-align:center;font-size:15px;padding:13px">Book My Repair Slot →</button>
+        </div>
+        <p style="font-size:11px;color:rgba(255,255,255,.3);margin-top:12px;text-align:center">Or WhatsApp us directly: <strong style="color:rgba(255,255,255,.5)">+254 712 345 678</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-eyebrow">Why ChainBreak?</span>
+      <h2 class="section-title">Built Different</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-number">01</div>
+        <div class="why-title">Genuine Sourcing, Documented</div>
+        <p class="why-desc">Every item comes with origin documentation. We don't buy from third-party importers — we source directly from UK and US bike shops, cycling clubs and certified resellers. You know exactly where your part came from.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-number">02</div>
+        <div class="why-title">Parts That Don't Exist Here</div>
+        <p class="why-desc">Shimano Dura-Ace, SRAM Red eTap, Campagnolo Super Record, Chris King headsets — parts that Kenyan shops simply don't stock. If you're building a serious bike, we're your only local option.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-number">03</div>
+        <div class="why-title">Mechanics Who Ride</div>
+        <p class="why-desc">Our home repair team are cyclists themselves — road riders, mountain bikers, commuters. They understand what good work feels like. No guesswork, no trial and error on your bike.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-eyebrow">Customer Reviews</span>
+      <h2 class="section-title">Riders Trust ChainBreak</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Found an ex-UK Shimano XT M8100 groupset here that I'd been searching for across Nairobi for months. Arrived perfectly packed, genuinely used twice. Couldn't believe it."</p>
+        <div class="testi-author">James Kariuki</div>
+        <div class="testi-role">Mountain Biker, Ngong</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Booked a home repair on a Saturday morning. Mechanic showed up on time in Karen, fixed my brakes and adjusted my gears. The bike feels better than when I bought it. 10/10."</p>
+        <div class="testi-author">Wanjiku Mwangi</div>
+        <div class="testi-role">Road Cyclist, Karen</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The SRAM Force AXS crankset I got was New Old Stock from a US shop. Saved me importing it myself — and the price was fair. These guys know their stuff."</p>
+        <div class="testi-author">Daniel Otieno</div>
+        <div class="testi-role">Road Racer, Westlands</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<div class="brands">
+  <div class="brands-inner">
+    <p class="brands-label">Brands we stock</p>
+    <div class="brands-list">
+      <span class="brand-name">SHIMANO</span>
+      <span class="brand-name">SRAM</span>
+      <span class="brand-name">CAMPAGNOLO</span>
+      <span class="brand-name">CHRIS KING</span>
+      <span class="brand-name">HOPE</span>
+      <span class="brand-name">ROCKSHOX</span>
+      <span class="brand-name">FOX</span>
+      <span class="brand-name">ZIPP</span>
+      <span class="brand-name">ENVE</span>
+      <span class="brand-name">INDUSTRY NINE</span>
+      <span class="brand-name">BROOKS</span>
+      <span class="brand-name">FIZIK</span>
+    </div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <h2>New Stock Lands Weekly</h2>
+  <p>Get first dibs on rare ex-UK and ex-US arrivals before they sell out. No spam — just parts drops.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="Your email address">
+    <button onclick="subscribeNewsletter()">Notify Me →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">Chain<span>Break</span> <span style="font-size:10px;font-weight:500;color:rgba(255,255,255,.3);letter-spacing:2px">CYCLES</span></a>
+        <p>Kenya's specialist in rare ex-UK and ex-US bicycle spare parts. Serving cyclists across Nairobi and countrywide since 2012.</p>
+        <div class="footer-contact">
+          <span>📞 +254 712 345 678</span>
+          <span>💬 WhatsApp: +254 712 345 678</span>
+          <span>📧 hello@chainbreakcycles.co.ke</span>
+          <span>📍 Westlands, Nairobi (by appointment)</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">Ex-UK Parts</a></li>
+          <li><a href="#">Ex-US Parts</a></li>
+          <li><a href="#">Drivetrain</a></li>
+          <li><a href="#">Brakes</a></li>
+          <li><a href="#">Wheels & Tyres</a></li>
+          <li><a href="#">Cockpit & Controls</a></li>
+          <li><a href="#">Tools & Maintenance</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Repairs</h4>
+        <ul>
+          <li><a href="#">Book Home Repair</a></li>
+          <li><a href="#">Full Service</a></li>
+          <li><a href="#">Drivetrain Work</a></li>
+          <li><a href="#">Brake Service</a></li>
+          <li><a href="#">Wheel Building</a></li>
+          <li><a href="#">Parts Fitting</a></li>
+          <li><a href="#">Repair Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">How We Source</a></li>
+          <li><a href="#">Delivery & Shipping</a></li>
+          <li><a href="#">Returns Policy</a></li>
+          <li><a href="#">Part Condition Guide</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ChainBreak Cycles Kenya. All rights reserved.</span>
+      <div class="footer-payments">
+        <span class="pay-tag">M-PESA</span>
+        <span class="pay-tag">VISA</span>
+        <span class="pay-tag">MASTERCARD</span>
+        <span class="pay-tag">AIRTEL MONEY</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+  {id:1,name:"Shimano Dura-Ace R9100 11-Speed Cassette",brand:"Shimano",category:"drivetrain",origin:"uk",price:"KSh 8,200",condition:"Excellent Used",tags:["11-Speed","Road","11-28T"],emoji:"⚙️",desc:"CS-R9100 11-28T, lightly used, came off a complete Dura-Ace groupset upgrade"},
+  {id:2,name:"SRAM Red eTap AXS Rear Derailleur",brand:"SRAM",category:"drivetrain",origin:"us",price:"KSh 22,500",condition:"New Old Stock",tags:["Wireless","Road","eTap"],emoji:"⚙️",desc:"12-speed AXS rear mech, NOS from a Colorado bike fitter's clearance. Boxed."},
+  {id:3,name:"Shimano XT M8100 4-Piston Brake Caliper",brand:"Shimano",category:"brakes",origin:"uk",price:"KSh 4,800",condition:"Excellent Used",tags:["Hydraulic","MTB","4-Piston"],emoji:"🛑",desc:"Front caliper, bled and tested. Came off a Trek Slash after an upgrade to XTR."},
+  {id:4,name:"Chris King ThreadFit 24 Bottom Bracket",brand:"Chris King",category:"drivetrain",origin:"us",price:"KSh 9,400",condition:"New",tags:["Threaded","68/73mm","Road/MTB"],emoji:"⚙️",desc:"Brand new, sealed. Sourced from a Chris King dealer in Portland, Oregon."},
+  {id:5,name:"Campagnolo Super Record 12s Front Derailleur",brand:"Campagnolo",category:"drivetrain",origin:"uk",price:"KSh 7,100",condition:"Excellent Used",tags:["12-Speed","Road","Italian"],emoji:"⚙️",desc:"FD-SR12, negligible wear. Removed from a Colnago C68 groupset upgrade in Bristol."},
+  {id:6,name:"RockShox SID SL Ultimate 100mm Fork",brand:"RockShox",category:"suspension",origin:"us",price:"KSh 31,000",condition:"Good Used",tags:["100mm","29er","XC"],emoji:"🌀",desc:"2022 SID SL Ultimate, Charger Race Day damper. Serviced at 40hr intervals. From Denver."},
+  {id:7,name:"Hope Pro 5 Rear Hub — 32H 12x148 Boost",brand:"Hope",category:"wheels",origin:"uk",price:"KSh 14,500",condition:"Excellent Used",tags:["32H","Boost","MTB"],emoji:"🔵",desc:"British-made Hope Pro 5, silver. From a wheel build in Manchester, laced ~800km."},
+  {id:8,name:"Zipp 303 Firecrest Carbon Clincher 28H Rim",brand:"Zipp",category:"wheels",origin:"us",price:"KSh 19,800",condition:"Good Used",tags:["Carbon","Clincher","700c"],emoji:"🔵",desc:"Single rear rim, 28H, measured true. Minor brake track wear — ideal for disc builds."},
+];
+
+let cartCount = 0;
+let activeFilter = 'all';
+
+function renderProducts(filter){
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter==='all' ? products : products.filter(p=>
+    p.origin===filter || p.brand.toLowerCase()===filter || p.category===filter
+  );
+  grid.innerHTML = filtered.map(p=>`
+    <div class="product-card" data-id="${p.id}">
+      <div class="product-img">
+        <span class="product-img-inner">${p.emoji}</span>
+        <div class="product-origin">
+          <span class="origin-tag origin-${p.origin}">${p.origin==='uk'?'🇬🇧 Ex-UK':'🇺🇸 Ex-US'}</span>
+        </div>
+        <span class="condition-tag">${p.condition}</span>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">${p.brand}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-tags">${p.tags.map(t=>`<span class="ptag">${t}</span>`).join('')}</div>
+        <div class="product-meta">${p.desc}</div>
+        <div class="product-price-row">
+          <div class="product-price">${p.price}</div>
+          <button class="btn-add" onclick="addToCart(${p.id},'${p.name.substring(0,30)}')">+ Add</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  if(filtered.length===0){
+    grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--gray-400)">No parts found for this filter. <a href="#" onclick="filterProducts('all',null)">View all stock →</a></div>`;
+  }
+}
+
+function filterProducts(filter, btn){
+  activeFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderProducts(filter);
+}
+
+function setFilter(cat){
+  const btns = document.querySelectorAll('.filter-btn');
+  btns.forEach(b=>b.classList.remove('active'));
+  filterProducts(cat, null);
+  setTimeout(()=>window.scrollTo({top:document.getElementById('products').offsetTop-80,behavior:'smooth'}),100);
+}
+
+function addToCart(id, name){
+  cartCount++;
+  document.getElementById('cartCount').textContent = cartCount;
+  showToast(`✓ Added to cart: ${name}…`);
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+function bookRepair(){showToast('✓ Repair request sent! We\'ll WhatsApp you within 2 hours.');}
+function doSearch(){const v=document.getElementById('searchInput').value;if(v.trim())showToast(`Searching for: "${v}"…`);}
+function subscribeNewsletter(){showToast('✓ You\'re on the list! We\'ll email you when new stock lands.');}
+
+renderProducts('all');
+</script>
+</body>
+</html>
